@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HBTEDARIK_VERSION', '1.0.0');
+define('HBTEDARIK_VERSION', '2.0.0');
 define('HBTEDARIK_THEME_URI', get_template_directory_uri());
 define('HBTEDARIK_THEME_DIR', get_template_directory());
 
@@ -17,6 +17,7 @@ require_once HBTEDARIK_THEME_DIR . '/inc/template-tags.php';
 require_once HBTEDARIK_THEME_DIR . '/inc/contact-form.php';
 require_once HBTEDARIK_THEME_DIR . '/inc/starter-content.php';
 require_once HBTEDARIK_THEME_DIR . '/inc/recommended-plugins.php';
+require_once HBTEDARIK_THEME_DIR . '/inc/admin-dashboard.php';
 
 function hbtedarik_setup(): void
 {
@@ -101,6 +102,8 @@ function hbtedarik_register_meta(): void
         '_hb_sku'      => 'string',
         '_hb_unit'     => 'string',
         '_hb_featured' => 'boolean',
+        '_hb_lead_time' => 'string',
+        '_hb_package'  => 'string',
     ];
 
     foreach ($fields as $key => $type) {
@@ -132,6 +135,11 @@ function hbtedarik_product_metabox_markup(WP_Post $post): void
     <input class="widefat" type="text" id="hb_sku" name="hb_sku" value="<?php echo esc_attr($sku); ?>">
     <p><label for="hb_unit"><strong><?php esc_html_e('Birim', 'hbtedarik'); ?></strong></label></p>
     <input class="widefat" type="text" id="hb_unit" name="hb_unit" value="<?php echo esc_attr($unit); ?>" placeholder="Koli, paket, adet">
+    <?php $lead_time = get_post_meta($post->ID, '_hb_lead_time', true); $package = get_post_meta($post->ID, '_hb_package', true); ?>
+    <p><label for="hb_lead_time"><strong><?php esc_html_e('Termin', 'hbtedarik'); ?></strong></label></p>
+    <input class="widefat" type="text" id="hb_lead_time" name="hb_lead_time" value="<?php echo esc_attr($lead_time); ?>" placeholder="24-48 saat">
+    <p><label for="hb_package"><strong><?php esc_html_e('Paketleme', 'hbtedarik'); ?></strong></label></p>
+    <input class="widefat" type="text" id="hb_package" name="hb_package" value="<?php echo esc_attr($package); ?>" placeholder="Koli / paket / palet">
     <p><label><input type="checkbox" name="hb_featured" value="1" <?php checked($featured); ?>> <?php esc_html_e('Ana sayfada öne çıkar', 'hbtedarik'); ?></label></p>
     <?php
 }
@@ -151,6 +159,8 @@ function hbtedarik_save_product_metabox(int $post_id): void
     update_post_meta($post_id, '_hb_sku', isset($_POST['hb_sku']) ? sanitize_text_field(wp_unslash($_POST['hb_sku'])) : '');
     update_post_meta($post_id, '_hb_unit', isset($_POST['hb_unit']) ? sanitize_text_field(wp_unslash($_POST['hb_unit'])) : '');
     update_post_meta($post_id, '_hb_featured', isset($_POST['hb_featured']) ? '1' : '0');
+    update_post_meta($post_id, '_hb_lead_time', isset($_POST['hb_lead_time']) ? sanitize_text_field(wp_unslash($_POST['hb_lead_time'])) : '');
+    update_post_meta($post_id, '_hb_package', isset($_POST['hb_package']) ? sanitize_text_field(wp_unslash($_POST['hb_package'])) : '');
 }
 add_action('save_post_hb_product', 'hbtedarik_save_product_metabox');
 
