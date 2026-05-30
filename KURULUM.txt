@@ -1,0 +1,100 @@
+=====================================================
+HB Tedarik - Kurumsal Web Sitesi
+hbtedarik.com | Hanibaba Gıda San. ve Tic. Ltd. Şti.
+KURULUM KILAVUZU
+=====================================================
+
+== GEREKSINIMLER ==
+- PHP 7.4 veya üzeri (PHP 8.x önerilir)
+- MySQL 5.7 veya üzeri / MariaDB 10.3+
+- Apache Web Sunucusu (mod_rewrite aktif)
+- mod_deflate, mod_expires, mod_headers (önerilen)
+
+== KURULUM ADIMLAR ==
+
+1. DOSYALARI YUKLEYIN
+   - Tüm proje dosyalarını hosting'inizin herkese açık klasörüne yükleyin
+     (genellikle public_html veya www)
+
+2. VERITABANI OLUSTURUN
+   - phpMyAdmin veya MySQL komut satırından:
+     a) Yeni bir veritabanı oluşturun: hbtedarik
+     b) sql/database.sql dosyasını içe aktarın (import)
+
+   veya MySQL komut satırı:
+   mysql -u root -p < sql/database.sql
+
+3. VERITABANI BAGLANTISINI AYARLAYIN
+   - config/db.php dosyasını açın ve şu değerleri güncelleyin:
+     define('DB_HOST', 'localhost');        // Genellikle localhost
+     define('DB_USER', 'veritabani_kullanici');  // MySQL kullanıcı adı
+     define('DB_PASS', 'veritabani_sifre');      // MySQL şifresi
+     define('DB_NAME', 'hbtedarik');        // Veritabanı adı
+
+4. SITE URL'INI AYARLAYIN
+   - config/db.php dosyasında:
+     define('SITE_URL', 'https://www.hbtedarik.com');
+   - Geliştirme ortamında: 'http://localhost/hbtedarik'
+
+5. ADMIN PANELINE GIRIS
+   - URL: https://www.hbtedarik.com/admin/
+   - Kullanıcı Adı: admin
+   - Şifre: password
+
+   !!! ONEMLI: İlk girişten sonra şifreyi MUTLAKA değiştirin !!!
+   Admin Panel > Şifre Değiştir
+
+6. KLASOR IZINLERI
+   - uploads/ klasörü yazılabilir olmalı (chmod 755 veya 775):
+     chmod -R 755 uploads/
+   - Gerekirse: chown -R www-data:www-data uploads/
+
+7. SSL (HTTPS)
+   - .htaccess dosyasındaki SSL yönlendirme kuralları aktiftir
+   - Hosting'inizde SSL sertifikası yüklü olmalıdır
+   - Yoksa .htaccess'teki HTTPS yönlendirme satırlarını yorumlayın
+
+== ADMIN PANEL ÖZELLİKLERİ ==
+- Giriş: /admin/
+- Dashboard: İstatistikler ve son işlemler
+- Ürün Yönetimi: Ürün ekleme, düzenleme, silme, öne çıkan
+- Kategori Yönetimi: Kategori ekleme, düzenleme
+- Mesajlar: İletişim formu mesajları görüntüleme
+- Şifre Değiştirme
+
+== SEO ÖZELLİKLERİ ==
+- Her sayfa için meta title ve description
+- Open Graph (Facebook/Twitter kartları)
+- Schema.org Organization ve Product JSON-LD
+- Dinamik Sitemap: /sitemap.php
+- robots.txt: /robots.txt
+- Canonical URL'ler
+- Breadcrumb navigasyon
+
+== SAYFA YAPISI ==
+- Ana Sayfa: /index.php
+- Hakkımızda: /hakkimizda.php
+- Ürünler: /urunler.php
+- Ürün Detay: /urun.php?slug=urun-slug
+- Kategori: /kategori.php?slug=kategori-slug
+- Hizmetler: /hizmetler.php
+- İletişim: /iletisim.php
+- 404 Sayfası: /404.php
+
+== ILETISIM BILGILERI (Güncellemek için) ==
+Telefon, email gibi bilgileri güncellemek için:
+- includes/footer.php
+- includes/header.php
+- config/db.php > site_settings tablosu
+
+== GÜVENLİK ÖNERİLERİ ==
+1. Admin şifresini güçlü bir şifre ile değiştirin
+2. config/db.php dosyasını web erişiminden koruyun
+3. sql/ klasörünü sunucudan silin (veya erişimi engelleyin)
+4. Düzenli yedekleme yapın (veritabanı + uploads klasörü)
+
+== DESTEK ==
+E-posta: info@hbtedarik.com
+Telefon: +90 545 715 32 77
+
+=====================================================

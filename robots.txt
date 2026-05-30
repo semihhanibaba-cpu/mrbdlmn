@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /sql/
+Disallow: /uploads/
+
+Sitemap: https://www.hbtedarik.com/sitemap.php
